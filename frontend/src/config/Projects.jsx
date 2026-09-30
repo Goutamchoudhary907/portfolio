@@ -7,8 +7,29 @@ import Prisma from '../components/technologies/Prisma.jsx';
 import ReactIcon from '../components/technologies/ReactIcon';
 import TailwindCss from '../components/technologies/TailwindCss';
 import TypeScript from '../components/technologies/TypeScript';
+import SocketIo from '../components/technologies/SocketIo';
 import Nextjs from "../components/technologies/NextJs.jsx"
 export const projects = [
+  {
+    title: 'Mulaqat',
+    description: 'Real-time matching and chat platform with Socket.IO-powered live messaging, weighted compatibility scoring, and MongoDB-backed profiles. Built closely with AI coding assistants as part of a daily production workflow.',
+    image: '/project/mulaqat.png',
+    link: 'https://mulaqat.fun/',
+    technologies: [
+      { name: 'JavaScript', icon: <JavaScript key="javascript" /> },
+      { name: 'React', icon: <ReactIcon key="react" /> },
+      { name: 'Node.js', icon: <NodeJs key="nodejs" /> },
+      { name: 'Express.js', icon: <ExpressJs key="expressjs" /> },
+      { name: 'MongoDB', icon: <MongoDB key="mongodb" /> },
+      { name: 'Socket.IO', icon: <SocketIo key="socketio" /> },
+      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
+    ],
+    github: 'https://github.com/Goutamchoudhary907/Mulaqat',
+    live: 'https://mulaqat.fun/',
+    details: true,
+    projectDetailsPageSlug: '/projects/mulaqat',
+    isWorking: true,
+  },
   {
     title: 'Rentpy',
     description: 'Full-stack room renting marketplace for students, short-term travelers, and long-term stays, featuring JWT auth, Google Maps integration, location-based search, and Razorpay payments.',
@@ -28,23 +49,6 @@ export const projects = [
     live: 'https://rentpy.vercel.app/',
     details: true,
     projectDetailsPageSlug: '/projects/rentpy',
-    isWorking: true,
-  },
-  {
-    title: 'ThugTap',
-    description: 'Multiplayer Ludo platform with room creation, match result submissions, admin panel for approvals, proof uploads, and a secure wallet system with entry-fee locking and automated payouts.',
-    image: '/project/thugtap.png',
-    link: 'https://www.thugtap.sbs/',
-    technologies: [
-      { name: 'Nextjs', icon: <Nextjs key="nextjs" /> },
-      { name: 'Node.js', icon: <NodeJs key="nodejs" /> },
-      { name: 'Express.js', icon: <ExpressJs key="expressjs" /> },
-      { name: 'PostgreSQL', icon: <PostgreSQL key="postgresql" /> },
-      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
-    ],
-    live: 'https://www.thugtap.sbs/',
-    details: true,
-    projectDetailsPageSlug: '/projects/thugtap',
     isWorking: true,
   },
   {

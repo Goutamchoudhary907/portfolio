@@ -1,11 +1,11 @@
 import { projects } from '@/config/Projects';
+import * as Mulaqat from '@/data/projects/mulaqat.mdx';
 import * as Rentpy from '@/data/projects/rentpy.mdx';
-import * as ThugTap from '@/data/projects/thugtap.mdx';
 import * as PestiGuide from '@/data/projects/pestiguide.mdx';
- 
+
 export const projectCaseStudies = [
+  { slug: 'mulaqat',    frontmatter: Mulaqat.frontmatter,    Component: Mulaqat.default },
   { slug: 'rentpy',     frontmatter: Rentpy.frontmatter,     Component: Rentpy.default },
-  { slug: 'thugtap',    frontmatter: ThugTap.frontmatter,    Component: ThugTap.default },
   { slug: 'pestiguide', frontmatter: PestiGuide.frontmatter, Component: PestiGuide.default },
 ];
 

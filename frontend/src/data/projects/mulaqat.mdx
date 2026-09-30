@@ -1,0 +1,89 @@
+---
+title: 'Mulaqat'
+description: 'A real-time matching and chat platform with Socket.IO-powered live messaging, a weighted compatibility scoring system, and MongoDB-backed profiles.'
+image: '/project/mulaqat.png'
+technologies:
+  [
+    'JavaScript',
+    'React',
+    'Node.js',
+    'Express.js',
+    'MongoDB',
+    'Socket.IO',
+    'Tailwind CSS',
+  ]
+github: 'https://github.com/Goutamchoudhary907/Mulaqat'
+live: 'https://mulaqat.fun/'
+timeline: '1 Month'
+role: 'Full Stack'
+team: 'Solo'
+status: 'completed'
+featured: true
+challenges:
+  [
+    'Real-time messaging with Socket.IO across reconnects and multiple tabs',
+    'Weighted compatibility scoring between user profiles',
+    'MongoDB schema design for chat rooms, messages, and matches',
+  ]
+learnings:
+  [
+    'Real-time systems with Socket.IO (rooms, events, reconnection handling)',
+    'MongoDB document design for social/chat-shaped data',
+    'Weighted scoring algorithms for matching users',
+  ]
+isPublished: true
+---
+
+# Mulaqat: Real-Time Matching & Chat Platform
+
+## Overview
+
+Mulaqat is a real-time matching platform where users get paired based on a weighted compatibility score and can chat live once matched. I built it end-to-end — React frontend, Node.js + Express backend, MongoDB for data, and Socket.IO for real-time messaging.
+
+## What Users Can Do
+
+- **Get Matched:** A weighted compatibility score pairs users based on shared attributes and preferences.
+- **Chat in Real Time:** Live messaging over Socket.IO, no page refresh needed.
+- **See Live Presence:** Know when the other person is online and typing.
+- **Authenticate Securely:** JWT-based auth protecting both the API and the socket connection.
+
+## Why I Built This
+
+Most matching apps either feel slow (polling-based "new message" refreshes) or don't explain their matching logic at all. I wanted to build something that:
+
+- Felt genuinely real-time — messages should appear instantly, not after a refresh.
+- Used a transparent, weighted scoring approach for matching instead of a black box.
+
+## Tech Stack
+
+- React
+- Tailwind CSS
+- Node.js + Express.js
+- MongoDB + Mongoose
+- Socket.IO
+- JWT Authentication
+
+## Technical Highlights
+
+### Real-Time Messaging
+- Socket.IO-based chat with room-scoped events, so messages only reach the two matched users
+- Listeners set up inside `useEffect` and torn down in its cleanup, so reconnects and remounts don't leave duplicate listeners piling up
+- Handles reconnection gracefully when a user's connection drops and comes back
+
+### Compatibility Scoring
+- Weighted scoring system comparing user attributes and preferences to rank potential matches
+- Designed to be explainable and tunable, not a black-box model
+
+### Authentication
+- JWT-based auth protecting both REST endpoints and the Socket.IO connection itself
+- Ownership checks on chat/message routes so a user can only access conversations they're actually part of
+
+### Database Design
+- MongoDB schema for users, matches, chat rooms, and messages — a naturally document-shaped, nested data model rather than a deeply relational one
+- Used `$addToSet`, `$push`, and aggregation for match-related queries
+
+## Future Plans
+
+- Add read receipts and typing indicators
+- Push notifications for new matches and messages
+- Expand the scoring model with more signals

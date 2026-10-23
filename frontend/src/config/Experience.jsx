@@ -10,7 +10,7 @@ export const experiences = [
   {
     isCurrent: true,
     company: 'MoonMVP',
-    position: 'Full Stack Developer Intern',
+    position: 'Full Stack Developer',
     location: 'Remote',
     image: '/company/moonmvp.png',
     description: [

@@ -2,8 +2,12 @@ import { projects } from '@/config/Projects';
 import * as Mulaqat from '@/data/projects/mulaqat.mdx';
 import * as Rentpy from '@/data/projects/rentpy.mdx';
 import * as PestiGuide from '@/data/projects/pestiguide.mdx';
+import * as PaymentFailureAnalysis from '@/data/projects/payment-failure-analysis.mdx';
+import * as EcommerceProfitability from '@/data/projects/ecommerce-profitability.mdx';
 
 export const projectCaseStudies = [
+  { slug: 'payment-failure-analysis', frontmatter: PaymentFailureAnalysis.frontmatter, Component: PaymentFailureAnalysis.default },
+  { slug: 'ecommerce-profitability',  frontmatter: EcommerceProfitability.frontmatter,  Component: EcommerceProfitability.default },
   { slug: 'mulaqat',    frontmatter: Mulaqat.frontmatter,    Component: Mulaqat.default },
   { slug: 'rentpy',     frontmatter: Rentpy.frontmatter,     Component: Rentpy.default },
   { slug: 'pestiguide', frontmatter: PestiGuide.frontmatter, Component: PestiGuide.default },

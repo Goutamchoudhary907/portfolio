@@ -1,0 +1,81 @@
+---
+title: 'Payment Failure Analysis'
+description: 'SQL and Power BI analysis of 49,180 payment attempts for a fictional Indian e-commerce company, finding ₹21.7 lakh at risk across four revenue leaks and tracing each one to a specific gateway, bank or process gap.'
+image: '/project/payment-failure-analysis.png'
+technologies:
+  [
+    'MySQL',
+    'SQL',
+    'Power BI',
+    'DAX',
+    'Python',
+  ]
+github: 'https://github.com/Goutamchoudhary907/payment-failure-analysis'
+timeline: '5 days'
+role: 'Business Analyst'
+team: 'Solo'
+status: 'completed'
+featured: true
+challenges:
+  [
+    'Finding duplicate charges when retries create several successful payments for one order',
+    'Joining payments, webhooks and settlements without multiplying rows',
+    'Separating money at risk from money confirmed lost, since the leak types overlap',
+    'Checking every Power BI measure against the SQL results',
+  ]
+learnings:
+  [
+    'Window functions and CTEs for duplicate detection',
+    'LEFT JOIN anti-joins for reconciliation gaps',
+    'Turning analysis into prioritised recommendations',
+    'DAX measures and conditional formatting in Power BI',
+  ]
+isPublished: true
+---
+
+# Payment Failure Analysis
+
+## Overview
+
+An analysis of 49,180 payment attempts for PayKart, a fictional Indian e-commerce company that takes payments through three gateways. The finance team sees that the money settled into the bank does not match the orders marked as paid, and support is getting more complaints about failed payments and double charges. My goal was to find where money is being lost, why it happens, and which fixes would recover the most.
+
+The result is **₹21.7 lakh at risk** across four leaks, each traced to a specific gateway, bank or process gap.
+
+## Key Findings
+
+- **GW-B breaks under peak load.** Its failure rate jumps from 7.0% to 19.8% at 8 to 10 pm, and 74% of those failures are gateway timeouts. The other two gateways stay at 6 to 7% in the same hours.
+- **Duplicate charges:** 445 orders were charged twice, which means ₹5.31 lakh to refund. GW-B at peak has a 4.3% duplicate rate against under 1% elsewhere.
+- **Unconfirmed payments:** 870 successful payments (₹9.89 lakh) never got a webhook. GW-C accounts for 61% of them.
+- **Unsettled payments:** 490 payments (₹6.00 lakh) were never settled. GW-B accounts for 68% of them.
+- **Short-paid settlements:** 223 settlements (₹47,018) came in below the expected amount, evenly across gateways, which points to a process gap.
+- **Bank C UPI** fails at twice the normal rate (15.2% against about 7%), mainly because of bank server downtime.
+
+The leak types can overlap, and unconfirmed money may still be settled, so the total is money at risk, not confirmed loss.
+
+## Recommendations
+
+1. Route 8 to 10 pm traffic away from GW-B and add idempotency keys so a retry cannot charge a customer twice.
+2. Add a status-polling job for GW-C to confirm successful payments that never got a webhook.
+3. Run a daily settlement reconciliation that also checks the settled amount.
+4. For Bank C UPI, suggest another payment method during failures and escalate the downtime data to the bank.
+5. Refund the 445 duplicate charges proactively, before customers complain.
+
+## Approach
+
+- **Data:** synthetic data for four tables (users, transactions, webhook logs, settlements), generated with a fixed seed in Python so results are reproducible.
+- **Data quality:** seven checks in SQL before any analysis.
+- **Analysis:** SQL with CTEs, window functions and LEFT JOIN anti-joins, covering failures, duplicate charges and reconciliation.
+- **View:** one enriched view with duplicate and reconciliation flags that feeds Power BI.
+- **Dashboard:** a one-page Power BI dashboard with explicit DAX measures, where every number was checked against the SQL results.
+
+## Tech Stack
+
+- **Database:** MySQL 8
+- **Analysis:** SQL (CTEs, window functions, joins)
+- **Dashboard:** Power BI, DAX
+- **Data generation:** Python (pandas, numpy)
+
+## Limitations
+
+- The data is synthetic, so the patterns were designed in advance. The method is what would carry over to real data.
+- In real data, payments from the last one or two days may simply not be settled yet, and should be excluded before calling them missing.

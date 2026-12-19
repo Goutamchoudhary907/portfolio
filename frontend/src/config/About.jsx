@@ -20,7 +20,7 @@ export const mySkills = [
 
 export const about = {
   name: 'Goutam Choudhary',
-  description: `I'm a Full Stack web developer who loves building products that solve real-world problems. Specialized in building MVPs. I work across the entire stack — from UI to databases.`,
+  description: `I'm a Full Stack Developer and Business Analyst who loves solving real-world problems. I build MVPs across the entire stack, from UI to databases, and I use SQL and Power BI to turn data into clear findings and requirements.`,
 };
 
 export const certificates = [

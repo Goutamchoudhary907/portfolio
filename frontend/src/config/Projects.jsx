@@ -9,7 +9,37 @@ import TailwindCss from '../components/technologies/TailwindCss';
 import TypeScript from '../components/technologies/TypeScript';
 import SocketIo from '../components/technologies/SocketIo';
 import Nextjs from "../components/technologies/NextJs.jsx"
+import { SiMysql, SiPython } from 'react-icons/si';
 export const projects = [
+  {
+    title: 'Payment Failure Analysis',
+    description: 'SQL and Power BI analysis of 49,180 payment attempts for a fictional e-commerce company, finding ₹21.7 lakh at risk across duplicate charges, unconfirmed and unsettled payments, and tracing each leak to a gateway, bank or process gap.',
+    image: '/project/payment-failure-analysis.png',
+    technologies: [
+      { name: 'MySQL', icon: <SiMysql key="mysql" color="#4479A1" /> },
+      { name: 'Power BI' },
+      { name: 'DAX' },
+      { name: 'Python', icon: <SiPython key="python" color="#3776AB" /> },
+    ],
+    github: 'https://github.com/Goutamchoudhary907/payment-failure-analysis',
+    details: true,
+    projectDetailsPageSlug: '/projects/payment-failure-analysis',
+    isWorking: true,
+  },
+  {
+    title: 'E-commerce Profitability Analysis',
+    description: 'Interactive Power BI dashboard analysing 500 orders across states, categories, payment modes and months, with explicit DAX measures for margin and average order value.',
+    image: '/project/ecommerce-profitability.png',
+    technologies: [
+      { name: 'Power BI' },
+      { name: 'DAX' },
+      { name: 'Power Query' },
+    ],
+    github: 'https://github.com/Goutamchoudhary907/powerbi-ecommerce-sales-dashboard',
+    details: true,
+    projectDetailsPageSlug: '/projects/ecommerce-profitability',
+    isWorking: true,
+  },
   {
     title: 'Mulaqat',
     description: 'Real-time matching and chat platform with Socket.IO-powered live messaging, weighted compatibility scoring, and MongoDB-backed profiles. Built closely with AI coding assistants as part of a daily production workflow.',

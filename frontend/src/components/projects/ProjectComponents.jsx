@@ -108,7 +108,7 @@ export const ProjectComponents = {
     const codeText = getTextContent(children);
     return (
       <div className="group relative mb-4">
-        <pre className="bg-muted/30 overflow-x-auto rounded-lg border p-4 text-sm [&>code]:bg-transparent [&>code]:p-0" {...props}>
+        <pre className="bg-muted/30 text-foreground overflow-x-auto rounded-lg border p-4 font-mono text-sm [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-foreground" {...props}>
           {children}
         </pre>
         <CodeCopyButton code={codeText} />

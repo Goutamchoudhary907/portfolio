@@ -1,0 +1,77 @@
+---
+title: 'E-commerce Profitability Analysis'
+description: 'Interactive Power BI dashboard analysing e-commerce sales across Indian states, product categories, payment modes and months, with explicit DAX measures for margin and average order value.'
+image: '/project/ecommerce-profitability.png'
+technologies:
+  [
+    'Power BI',
+    'DAX',
+    'Power Query',
+  ]
+github: 'https://github.com/Goutamchoudhary907/powerbi-ecommerce-sales-dashboard'
+timeline: '1 week'
+role: 'Business Analyst'
+team: 'Solo'
+status: 'completed'
+featured: false
+challenges:
+  [
+    'Modelling two related tables (one order to many line items) on Order ID',
+    'Fixing a misleading AOV column in the source data with a proper measure',
+    'Making every visual and card react to the same quarter and state slicers',
+  ]
+learnings:
+  [
+    'Data modelling with related tables in Power BI',
+    'Writing explicit DAX measures instead of relying on defaults',
+    'Spotting data-quality problems before building visuals',
+  ]
+isPublished: true
+---
+
+# E-commerce Profitability Analysis
+
+## Overview
+
+An interactive Power BI dashboard that analyses e-commerce sales across Indian states, product categories, payment modes and months. It covers 500 orders and 1,500 line items, and shows where the business makes and loses money.
+
+## Key Numbers
+
+- **Orders:** 500
+- **Total sales:** ₹438K
+- **Total profit:** ₹37K, which is a margin of about 8.4%
+- **Quantity sold:** 5,615 units
+- **Average order value:** ₹875.5
+
+## What the Dashboard Shows
+
+- KPI cards for total sales, quantity sold, total profit and average order value.
+- Sales by state and by customer.
+- Quantity by category and by payment mode.
+- Profit by month, with profit and loss months in different colours, and profit by sub-category.
+- Quarter buttons and a state dropdown, so every visual and card updates together.
+
+## Data-Quality Note: AOV
+
+The dataset's AOV column was actually amount divided by quantity, which is the price per unit, not the order value. I replaced it with a measure: total sales divided by distinct orders.
+
+```DAX
+AOV = DIVIDE(SUM(Details[Amount]), DISTINCTCOUNT(Orders[Order ID]), 0)
+```
+
+The result is ₹875.5 per order.
+
+## Key Insights
+
+- **Clothing dominates volume:** 63% of units sold, followed by Electronics and Furniture.
+- **Maharashtra is the top state** by sales, ahead of Madhya Pradesh.
+- **Profit is uneven across the year:** May, July, September and December are loss-making months.
+- **Printers and Bookcases** are the most profitable sub-categories.
+- **Q2 is weak on profit:** ₹87K in sales produced only ₹882 in profit, because May was a large loss.
+
+## Tech Stack
+
+- Power BI Desktop
+- Power Query
+- DAX
+- Data modelling with two related tables

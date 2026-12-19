@@ -52,7 +52,7 @@ export const skillComponents = {
 
 export const heroConfig = {
   name: 'Goutam Choudhary',
-  title: 'A Full Stack web developer.',
+  title: 'A Full Stack Developer & Business Analyst.',
   avatar: '/assets/logo.png',
 skills: [
   { name: 'JavaScript', href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript', component: 'JavaScript' },
@@ -63,7 +63,7 @@ skills: [
 ],
 description: {
   template:
-    'I build interactive web apps using {skills:0}, {skills:1}, {skills:2}, {skills:3} and {skills:4}. With a focus on <b>full-stack development</b>. Working on APIs, database design, and production-level features.',
+    'I build web apps using {skills:0}, {skills:1}, {skills:2}, {skills:3} and {skills:4}, and I use <b>SQL and Power BI</b> to turn payment and business data into clear findings. I turn business problems into <b>clear requirements</b> and work on APIs, database design, and production-level features.',
 },
   buttons: [
     { variant: 'outline', text: 'Resume / CV', href: '/resume', icon: 'CV' },

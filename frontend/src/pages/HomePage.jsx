@@ -7,7 +7,6 @@ import Github from '../components/landing/Github';
 import Hero from '../components/landing/Hero';
 import Journey from '../components/landing/Journey';
 import Work from '../components/landing/Projects';
-import Setup from '../components/landing/Setup';
 
 export default function HomePage() {
   return (
@@ -19,7 +18,6 @@ export default function HomePage() {
       <Github />
       {/* <Blog /> */}
       <CTA />
-      {/* <Setup /> */}
       <Journey />
     </Container>
   );

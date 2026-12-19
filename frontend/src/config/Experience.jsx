@@ -10,15 +10,14 @@ export const experiences = [
   {
     isCurrent: true,
     company: 'MoonMVP',
-    position: 'Full Stack Developer',
+    position: 'Full Stack Developer & Business Analyst',
     location: 'Remote',
     image: '/company/moonmvp.png',
     description: [
-       'Integrated Gemini and Claude AI APIs into AdvocAI, a legal case management platform, enabling real-time document review and generation with streaming responses using React and Node.js.',
-       'Built complete shipping flow for GetPalex bookstore by integrating EasyPost API — handling shipment creation, live tracking and delivery status across the full stack.',
-       'Integrated Shopify API into Stockflow, an inventory management system, to sync product sales data and automate stock level updates in real time.',
-       'Implemented offline-first architecture in Stockflow using IndexedDB — storing data locally when offline and syncing to server on reconnection',
-       'Delivered full-stack features across 6+ client projects simultaneously using React, Node.js, Express, PostgreSQL and MongoDB'
+       'Analysed client requirement docs to deliver features; documented built scope and add-ons beyond the original doc.',
+       'Resolved assigned Linear tickets end to end: development, testing against requirements and deployment.',
+       'Built idempotent Stripe webhook handling for GetPalex checkout retries, eliminating duplicate charges.',
+       'Automated GetPalex shipping via EasyPost APIs; built AdvocAI legal drafting (Claude/Gemini, 30–40s).'
     ],
     startDate: 'Dec 2025',
     endDate: 'Present',

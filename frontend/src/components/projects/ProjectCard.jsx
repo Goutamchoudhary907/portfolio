@@ -13,7 +13,7 @@ export function ProjectCard({ project }) {
   const navigate = useNavigate();
 
   return (
-    <Card className="group h-full w-full overflow-hidden border-gray-100 p-0 shadow-none transition-all dark:border-gray-800">
+    <Card className="group flex h-full w-full flex-col overflow-hidden border-gray-100 p-0 shadow-none transition-all dark:border-gray-800">
       <CardHeader className="p-0">
         <div className="group relative aspect-video overflow-hidden">
           <img
@@ -43,7 +43,7 @@ export function ProjectCard({ project }) {
         </div>
       </CardHeader>
 
-      <CardContent className="px-6">
+      <CardContent className="flex-1 px-6">
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-4">
             <h3
@@ -94,9 +94,16 @@ export function ProjectCard({ project }) {
               {project.technologies.map((technology, index) => (
                 <Tooltip key={index}>
                   <TooltipTrigger>
-                    <div className="size-6 transition-all duration-300 hover:scale-120 hover:cursor-pointer">
-                      {technology.icon}
-                    </div>
+                    {technology.icon && !technology.showLabel ? (
+                      <div className="size-6 transition-all duration-300 hover:scale-120 hover:cursor-pointer">
+                        {technology.icon}
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-1.5 rounded-md border border-gray-200 px-2 py-0.5 text-xs font-medium dark:border-gray-700">
+                        {technology.icon && <span className="size-4 [&>svg]:size-full">{technology.icon}</span>}
+                        {technology.name}
+                      </div>
+                    )}
                   </TooltipTrigger>
                   <TooltipContent><p>{technology.name}</p></TooltipContent>
                 </Tooltip>

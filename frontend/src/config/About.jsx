@@ -18,6 +18,17 @@ export const mySkills = [
   <Prisma key="prisma" className='size-6'/>,
 ];
 
+export const businessAnalysisSkills = [
+  {
+    group: 'Data & BI Tools',
+    skills: ['SQL', 'Python', 'Excel (Pivot Tables, XLOOKUP)', 'Power BI', 'DAX', 'Power Query', 'Data Modelling'],
+  },
+  {
+    group: 'Business Analysis & Product',
+    skills: ['Requirements Analysis', 'Scope Tracking', 'User Stories', 'Data Quality Checks', 'Jira', 'Linear'],
+  },
+];
+
 export const about = {
   name: 'Goutam Choudhary',
   description: `I'm a Full Stack Developer and Business Analyst who loves solving real-world problems. I build MVPs across the entire stack, from UI to databases, and I use SQL and Power BI to turn data into clear findings and requirements.`,

@@ -99,6 +99,23 @@ export function ExperienceCard({ experience }) {
         </div>
       </div>
 
+      {/* Business Analysis skills */}
+      {experience.skills?.length > 0 && (
+        <div>
+          <h4 className="text-md mb-2 font-semibold">Business Analysis</h4>
+          <div className="flex flex-wrap gap-2">
+            {experience.skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-md border border-gray-200 px-2 py-0.5 text-xs font-medium dark:border-gray-700"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Description */}
       <div className="text-secondary flex flex-col">
         {experience.description.map((description, descIndex) => (

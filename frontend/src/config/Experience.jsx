@@ -19,6 +19,7 @@ export const experiences = [
        'Built idempotent Stripe webhook handling for GetPalex checkout retries, eliminating duplicate charges.',
        'Automated GetPalex shipping via EasyPost APIs; built AdvocAI legal drafting (Claude/Gemini, 30–40s).'
     ],
+    skills: ['Requirements Analysis', 'Scope Documentation', 'Feature Testing', 'Linear (Agile)'],
     startDate: 'Dec 2025',
     endDate: 'Present',
     technologies: [

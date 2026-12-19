@@ -1,4 +1,4 @@
-import { about, mySkills } from '@/config/About';
+import { about, businessAnalysisSkills, mySkills } from '@/config/About';
 import Container from '../common/Container';
 import SectionHeading from '../common/SectionHeading';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
@@ -20,7 +20,23 @@ export default function About() {
         <div className="mt-4">
           <h3 className="text-2xl font-bold">{about.name}</h3>
           <p className="text-secondary mt-4">{about.description}</p>
-          <p className="text-secondary mt-8 font-bold">Skills</p>
+          <p className="text-secondary mt-8 font-bold">Business Analysis</p>
+          {businessAnalysisSkills.map(({ group, skills }) => (
+            <div key={group} className="mt-4">
+              <p className="text-secondary text-sm">{group}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md border border-gray-200 px-2 py-0.5 text-xs font-medium dark:border-gray-700"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p className="text-secondary mt-8 font-bold">Development</p>
           <div className="flex flex-wrap gap-2">
             {mySkills.map((skill) => (
               <Tooltip key={skill.key}>
